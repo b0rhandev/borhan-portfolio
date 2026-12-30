@@ -1,0 +1,215 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export function Hero() {
+  const { content, isRtl } = useLanguage();
+  const { heroData } = content;
+  const [activeId, setActiveId] = useState(heroData.focusAreas[0].id);
+  const activeFocus =
+    heroData.focusAreas.find((item) => item.id === activeId) ?? heroData.focusAreas[0];
+
+  const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
+  const arrowNudgeClass = isRtl
+    ? "group-hover/tg:-translate-x-0.5 group-hover/tg:-translate-y-0.5"
+    : "group-hover/tg:translate-x-0.5 group-hover/tg:-translate-y-0.5";
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-heading"
+      className="mx-auto max-w-[1320px] px-5 pt-10 pb-20 sm:px-8 sm:pt-14 sm:pb-24 lg:px-12 lg:pt-16 lg:pb-32"
+    >
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div className="lg:col-span-7">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, ease: EASE_OUT }}
+              className="brand-gradient-bar shrink-0 rounded-full p-[3px]"
+            >
+              <div className="relative h-20 w-20 overflow-hidden rounded-full bg-bg-base sm:h-28 sm:w-28 lg:h-32 lg:w-32">
+                <Image
+                  src={heroData.avatarImage}
+                  alt={heroData.avatarAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 80px, (max-width: 1024px) 112px, 128px"
+                  className="object-cover object-center"
+                />
+              </div>
+            </motion.div>
+
+            <h1 id="hero-heading" className="min-w-0">
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.65, ease: EASE_OUT }}
+                  className="brand-gradient-text block pb-2 text-[clamp(3.2rem,8.5vw,6.75rem)] font-extrabold leading-[1.06] tracking-tight"
+                >
+                  {heroData.name}
+                </motion.span>
+              </span>
+              <motion.span
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT }}
+                className="mt-1 block max-w-2xl text-[clamp(1.0625rem,1.9vw,1.5rem)] font-semibold leading-[1.5] text-text-secondary"
+              >
+                {heroData.role}
+              </motion.span>
+            </h1>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
+            className="mt-7 max-w-[52ch] text-base leading-[1.95] text-text-muted sm:text-[1.0625rem]"
+          >
+            {heroData.summary}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.34, ease: EASE_OUT }}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href={heroData.primaryCta.href}
+              className="inline-flex min-h-13 items-center justify-center rounded-sm bg-accent px-8 text-sm font-bold text-accent-ink transition-colors hover:bg-accent-hover active:bg-accent-hover sm:text-[0.9375rem]"
+            >
+              {heroData.primaryCta.label}
+            </a>
+            <a
+              href={heroData.secondaryCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/tg inline-flex min-h-13 items-center justify-center gap-2 rounded-sm border border-border-control px-7 text-sm font-semibold text-text-primary transition-colors hover:border-accent hover:text-accent active:bg-bg-surface sm:text-[0.9375rem]"
+            >
+              <span>{heroData.secondaryCta.label}</span>
+              <ExternalArrow
+                className={`h-4 w-4 shrink-0 transition-transform duration-200 ease-out ${arrowNudgeClass}`}
+                aria-hidden="true"
+              />
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.44, ease: EASE_OUT }}
+            className="mt-14 border-t border-border-subtle pt-6"
+          >
+            <p className="mb-4 text-xs font-semibold text-text-muted">
+              {heroData.focusHeading}
+            </p>
+            <div
+              role="tablist"
+              aria-label={heroData.focusHeading}
+              className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+            >
+              {heroData.focusAreas.map((area) => {
+                const isActive = area.id === activeFocus.id;
+                return (
+                  <button
+                    key={area.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveId(area.id)}
+                    className={`group relative flex min-h-14 flex-col items-start rounded-sm px-4 py-3 text-start transition-colors ${
+                      isActive
+                        ? "bg-bg-surface text-text-primary"
+                        : "text-text-muted hover:bg-bg-surface/60 hover:text-text-primary"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="hero-focus-indicator"
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="brand-gradient-bar pointer-events-none absolute top-0 right-0 left-0 h-[2px]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`text-base font-bold ${
+                        area.isLtr ? "ltr-token" : ""
+                      } ${isActive ? "text-accent" : "text-text-primary"}`}
+                    >
+                      {area.term}
+                    </span>
+                    <span className="mt-1 text-xs leading-[1.6] text-text-muted">
+                      {area.detail}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
+          className="lg:col-span-5"
+        >
+          <figure className="overflow-hidden rounded-sm border border-border-subtle bg-bg-surface">
+            <div dir="ltr" className="flex h-9 items-center justify-between gap-3 border-b border-border-subtle px-4">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+                <span className="h-2 w-2 rounded-full bg-border-strong" />
+              </div>
+              <span className="truncate text-[0.7rem] font-medium text-text-muted">
+                {activeFocus.previewHost}
+              </span>
+            </div>
+
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-bg-surface">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeFocus.id}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.4, ease: EASE_OUT }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={activeFocus.previewImage}
+                    alt={activeFocus.previewAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 540px"
+                    className="object-cover object-top"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <figcaption className="flex items-center justify-between gap-4 border-t border-border-subtle px-5 py-3.5 text-xs text-text-secondary">
+              <span>{activeFocus.previewCaption}</span>
+              <span
+                className={`font-semibold text-accent ${
+                  activeFocus.isLtr ? "ltr-token" : ""
+                }`}
+              >
+                {activeFocus.term}
+              </span>
+            </figcaption>
+          </figure>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
