@@ -133,7 +133,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     ],
     heroData: {
       name: "برهان",
-      avatarImage: `${BASE_PATH}/images/borhan-avatar.jpg`,
+      avatarImage: `${BASE_PATH}/images/borhan-avatar.webp`,
       avatarAlt: "تصویر پروفایل برهان",
       role: "برنامه‌نویس فول‌استک و سازنده اتوماسیون‌های هوشمند",
       summary:
@@ -210,10 +210,10 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
       {
         id: "khanezad",
         title: "خانه‌زاد",
-        subtitle: "Khanezad",
+        subtitle: "Khanehzad",
         category: "frontend",
         description:
-          "رابط کاربری فروشگاه دکوراسیون داخلی و پنل مدیریت محصولات با طراحی منظم، صفحات دسته‌بندی روشن و ساختار سریع مبتنی بر Vite.",
+          "رابط کاربری فروشگاه دکوراسیون داخلی و پنل مدیریت محصولات با طراحی منظم، صفحات دسته‌بندی روشن و ساختار سریع بر پایه \u2066Vite\u2069 ساخته شده است.",
         tags: ["React", "Vite", "Tailwind CSS"],
         bannerImage: `${BASE_PATH}/images/projects/khanezad.png`,
         bannerAlt: "اسکرین‌شات واقعی صفحه اصلی فروشگاه دکوراسیون داخلی خانه‌زاد",
@@ -285,7 +285,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     ],
     footerData: {
       heading: "پروژه‌ای دارید یا دنبال همکاری هستید؟",
-      body: "برای ساخت وب‌سایت، توسعه بخش سرور با Node.js یا راه‌اندازی اتوماسیون، راحت توی تلگرام پیام بدهید. نمونه‌کدها هم در گیت‌هاب هست.",
+      body: "برای همکاری یا گفتگو درباره پروژه می‌توانید از طریق تلگرام یا گیت‌هاب در ارتباط باشید.",
       copyright: "همه حقوق محفوظ است.",
       links: [
         {
@@ -330,7 +330,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     ],
     heroData: {
       name: "Borhan",
-      avatarImage: `${BASE_PATH}/images/borhan-avatar.jpg`,
+      avatarImage: `${BASE_PATH}/images/borhan-avatar.webp`,
       avatarAlt: "Borhan profile avatar",
       role: "Full-Stack Developer and AI Automation Builder",
       summary:
@@ -360,8 +360,8 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           term: "Clean Architecture",
           detail: "Separated data layers, independent components, and strict TypeScript",
           previewImage: `${BASE_PATH}/images/projects/khanezad.png`,
-          previewAlt: "Live screenshot of the Khanezad interior decor storefront",
-          previewCaption: "Khanezad, decor catalog and management panel",
+          previewAlt: "Live screenshot of the Khanehzad interior decor storefront",
+          previewCaption: "Khanehzad, decor catalog and management panel",
           previewHost: "b0rhandev.github.io/khanehzad-admin",
           isLtr: true,
         },
@@ -405,14 +405,14 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
       },
       {
         id: "khanezad",
-        title: "Khanezad",
+        title: "Khanehzad",
         subtitle: "Interior Decor & Admin Panel",
         category: "frontend",
         description:
           "Storefront interface and product management panel for an interior decor catalog with clear category pages and a fast Vite build.",
         tags: ["React", "Vite", "Tailwind CSS"],
         bannerImage: `${BASE_PATH}/images/projects/khanezad.png`,
-        bannerAlt: "Live screenshot of the Khanezad interior decor storefront",
+        bannerAlt: "Live screenshot of the Khanehzad interior decor storefront",
         demoUrl: "https://b0rhandev.github.io/khanehzad-admin/",
         demoLabel: "Open live demo",
         layout: "spread-left",

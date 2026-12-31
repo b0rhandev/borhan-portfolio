@@ -96,7 +96,7 @@ export function ScrollToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.9 }}
           transition={{ duration: 0.26, ease: EASE_OUT }}
-          className="group fixed bottom-5 end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-bg-surface text-accent shadow-[var(--theme-toggle-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-bg-surface-hover hover:shadow-[var(--theme-toggle-shadow-hover)] active:scale-95 sm:bottom-8 sm:end-8"
+          className="group fixed bottom-5 end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-bg-surface text-text-secondary transition-colors duration-200 hover:-translate-y-0.5 hover:border-border-control hover:bg-bg-surface-hover hover:text-text-primary active:scale-95 sm:bottom-8 sm:end-8"
         >
           <svg
             viewBox="0 0 48 48"
@@ -106,32 +106,19 @@ export function ScrollToTop() {
             aria-hidden="true"
             className="absolute inset-0 h-full w-full -rotate-90"
           >
-            <defs>
-              <linearGradient
-                id="scroll-top-ring-grad"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" style={{ stopColor: "var(--theme-grad-start)" }} />
-                <stop offset="55%" style={{ stopColor: "var(--theme-grad-mid)" }} />
-                <stop offset="100%" style={{ stopColor: "var(--theme-grad-end)" }} />
-              </linearGradient>
-            </defs>
             <circle
               cx="24"
               cy="24"
               r="21.5"
               stroke="var(--theme-border-subtle)"
-              strokeWidth="2"
+              strokeWidth="1.5"
             />
             <motion.circle
               cx="24"
               cy="24"
               r="21.5"
-              stroke="url(#scroll-top-ring-grad)"
-              strokeWidth="2.4"
+              stroke="var(--theme-border-control)"
+              strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: smoothProgress }}
             />
@@ -139,38 +126,25 @@ export function ScrollToTop() {
 
           <svg
             viewBox="0 0 24 24"
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             fill="none"
             aria-hidden="true"
             className="relative z-10 transition-transform duration-200 ease-out group-hover:-translate-y-0.5"
           >
             <path
-              d="M12 18.5V6.2"
-              stroke="url(#scroll-top-arrow-grad)"
-              strokeWidth="2.1"
+              d="M12 18V6.5"
+              stroke="currentColor"
+              strokeWidth="2"
               strokeLinecap="round"
             />
             <path
-              d="M6.8 11.4L12 5.9L17.2 11.4"
-              stroke="url(#scroll-top-arrow-grad)"
-              strokeWidth="2.1"
+              d="M7 11.5L12 6.2L17 11.5"
+              stroke="currentColor"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <defs>
-              <linearGradient
-                id="scroll-top-arrow-grad"
-                x1="12"
-                y1="19"
-                x2="12"
-                y2="5"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop offset="0%" style={{ stopColor: "var(--theme-grad-start)" }} />
-                <stop offset="100%" style={{ stopColor: "var(--theme-grad-end)" }} />
-              </linearGradient>
-            </defs>
           </svg>
         </motion.button>
       )}

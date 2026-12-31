@@ -30,19 +30,19 @@ export function Hero() {
         <div className="lg:col-span-7">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-7">
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="brand-gradient-bar shrink-0 rounded-full p-[3px]"
+              transition={{ duration: 0.5, ease: EASE_OUT }}
+              className="shrink-0 rounded-full border border-border-subtle bg-bg-surface p-0.5"
             >
               <div className="relative h-20 w-20 overflow-hidden rounded-full bg-bg-base sm:h-28 sm:w-28 lg:h-32 lg:w-32">
                 <Image
                   src={heroData.avatarImage}
                   alt={heroData.avatarAlt}
-                  fill
+                  width={128}
+                  height={128}
                   priority
-                  sizes="(max-width: 640px) 80px, (max-width: 1024px) 112px, 128px"
-                  className="object-cover object-center"
+                  className="h-full w-full object-cover object-center saturate-[0.72] brightness-[0.96]"
                 />
               </div>
             </motion.div>
