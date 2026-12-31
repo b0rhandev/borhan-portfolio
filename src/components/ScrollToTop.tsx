@@ -96,7 +96,7 @@ export function ScrollToTop() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.9 }}
           transition={{ duration: 0.26, ease: EASE_OUT }}
-          className="group fixed bottom-5 end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-bg-surface text-text-secondary transition-colors duration-200 hover:-translate-y-0.5 hover:border-border-control hover:bg-bg-surface-hover hover:text-text-primary active:scale-95 sm:bottom-8 sm:end-8"
+          className="group fixed bottom-5 end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-bg-surface text-accent transition-colors duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-bg-surface-hover hover:text-accent-hover active:scale-95 sm:bottom-8 sm:end-8"
         >
           <svg
             viewBox="0 0 48 48"
@@ -117,7 +117,7 @@ export function ScrollToTop() {
               cx="24"
               cy="24"
               r="21.5"
-              stroke="var(--theme-border-control)"
+              stroke="var(--theme-accent)"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: smoothProgress }}
