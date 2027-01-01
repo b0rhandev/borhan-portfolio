@@ -298,6 +298,11 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           handle: "github.com/b0rhandev",
           href: "https://github.com/b0rhandev",
         },
+        {
+          label: "تماس",
+          handle: "09139701624",
+          href: "tel:+989139701624",
+        },
       ],
     },
   },
@@ -493,6 +498,11 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           label: "GitHub",
           handle: "github.com/b0rhandev",
           href: "https://github.com/b0rhandev",
+        },
+        {
+          label: "Phone",
+          handle: "+98 913 970 1624",
+          href: "tel:+989139701624",
         },
       ],
     },

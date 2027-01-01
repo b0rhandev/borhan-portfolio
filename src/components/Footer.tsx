@@ -1,18 +1,61 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { Phone } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function TelegramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21.426 3.574a1.15 1.15 0 0 0-1.18-.202L2.88 10.17a1.05 1.05 0 0 0 .06 1.98l4.41 1.41 1.7 5.29a.95.95 0 0 0 1.59.38l2.52-2.42 4.65 3.41a1.12 1.12 0 0 0 1.76-.66l3.08-14.79a1.12 1.12 0 0 0-.224-1.196ZM8.73 12.88l9.12-5.73c.16-.1.33.12.19.25l-7.49 6.84-.3 3.21-1.52-4.57Z" />
+    </svg>
+  );
+}
+
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+      />
+    </svg>
+  );
+}
+
+function ContactIcon({ href }: { href: string }) {
+  const baseClass =
+    "h-5 w-5 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110";
+
+  if (href.includes("t.me")) {
+    return <TelegramIcon className={baseClass} />;
+  }
+  if (href.includes("github.com")) {
+    return <GitHubIcon className={baseClass} />;
+  }
+  return <Phone className={baseClass} aria-hidden="true" />;
+}
+
 export function Footer() {
   const { content, isRtl } = useLanguage();
   const { footerData } = content;
-  const ExternalArrow = isRtl ? ArrowUpLeft : ArrowUpRight;
-  const arrowNudgeClass = isRtl
-    ? "group-hover:-translate-x-1 group-hover:-translate-y-1"
-    : "group-hover:translate-x-1 group-hover:-translate-y-1";
 
   return (
     <footer
@@ -43,25 +86,27 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
             className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle lg:col-span-5"
           >
-            {footerData.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex min-h-20 items-center justify-between gap-4 py-4 px-2 text-text-primary transition-colors duration-200 hover:bg-bg-surface hover:text-accent active:bg-bg-surface-hover"
-                >
-                  <span className="text-2xl font-bold">{link.label}</span>
-                  <span className="inline-flex items-center gap-2.5 text-sm font-medium text-text-muted transition-colors group-hover:text-accent">
-                    <span className="ltr-token">{link.handle}</span>
-                    <ExternalArrow
-                      className={`h-5 w-5 shrink-0 transition-transform duration-200 ease-out ${arrowNudgeClass}`}
-                      aria-hidden="true"
-                    />
-                  </span>
-                </a>
-              </li>
-            ))}
+            {footerData.links.map((link) => {
+              const isExternal = link.href.startsWith("http");
+
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="group flex min-h-20 items-center justify-between gap-4 py-4 px-2 text-text-primary transition-colors duration-200 hover:bg-bg-surface hover:text-accent active:bg-bg-surface-hover"
+                  >
+                    <span className="text-2xl font-bold">{link.label}</span>
+                    <span className="inline-flex items-center gap-3 text-sm font-medium text-text-muted transition-colors group-hover:text-accent">
+                      <span className="ltr-token">{link.handle}</span>
+                      <ContactIcon href={link.href} />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </motion.ul>
         </div>
 

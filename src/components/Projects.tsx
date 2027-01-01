@@ -91,8 +91,6 @@ function ProjectSpread({
   isRtl: boolean;
   techAriaLabel: string;
 }) {
-  const imageFirstOnDesktop = project.layout === "spread-left";
-
   return (
     <motion.article
       layout
@@ -102,11 +100,7 @@ function ProjectSpread({
       transition={{ duration: 0.5, ease: EASE_OUT }}
       className="group/spread grid grid-cols-1 gap-8 border-t border-border-subtle py-10 sm:py-14 lg:grid-cols-12 lg:items-center lg:gap-12"
     >
-      <div
-        className={`flex flex-col justify-between lg:col-span-7 ${
-          imageFirstOnDesktop ? "lg:order-2" : "lg:order-1"
-        }`}
-      >
+      <div className="flex flex-col justify-between lg:order-1 lg:col-span-7">
         <div>
           <p
             className={`ltr-token text-sm font-semibold text-accent ${
@@ -129,13 +123,7 @@ function ProjectSpread({
         </div>
       </div>
 
-      <div
-        className={`flex justify-start lg:col-span-5 ${
-          imageFirstOnDesktop
-            ? "lg:order-1 lg:justify-start"
-            : "lg:order-2 lg:justify-end"
-        }`}
-      >
+      <div className="flex justify-start lg:order-2 lg:col-span-5 lg:justify-end">
         <div className="w-full max-w-[460px] lg:max-w-[410px]">
           <ProjectScreenshot
             project={project}

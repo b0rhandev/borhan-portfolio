@@ -2,11 +2,50 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+function HamburgerIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      aria-hidden="true"
+      className="overflow-visible"
+    >
+      <motion.line
+        x1="5"
+        y1="8.5"
+        x2="19"
+        y2="8.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        initial={false}
+        animate={open ? { y: 3.5, rotate: 45 } : { y: 0, rotate: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: "12px 8.5px" }}
+      />
+      <motion.line
+        x1="5"
+        y1="15.5"
+        x2="19"
+        y2="15.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        initial={false}
+        animate={open ? { y: -3.5, rotate: -45 } : { y: 0, rotate: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: "12px 15.5px" }}
+      />
+    </svg>
+  );
+}
 
 export function Navbar() {
   const { content, isRtl } = useLanguage();
@@ -86,8 +125,8 @@ export function Navbar() {
           : "border-transparent bg-bg-base shadow-[var(--theme-header-shadow)]"
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-center gap-3 px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center gap-3 sm:gap-6 md:gap-8">
+      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-3 px-5 sm:px-8 md:justify-center lg:px-12">
+        <div className="flex items-center gap-3 sm:gap-5 md:gap-8">
           <nav aria-label={ui.navAriaLabel} className="hidden md:block">
             <ul className="flex items-center gap-8">
               {navItems.map((item) => {
@@ -119,23 +158,19 @@ export function Navbar() {
 
           <LanguageToggle />
           <ThemeToggle />
-
-          <button
-            ref={triggerRef}
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? ui.menuCloseLabel : ui.menuOpenLabel}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-border-control text-text-primary transition-colors hover:border-accent hover:text-accent active:bg-bg-surface md:hidden"
-          >
-            {menuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
         </div>
+
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          aria-label={menuOpen ? ui.menuCloseLabel : ui.menuOpenLabel}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-bg-surface text-accent shadow-[var(--theme-toggle-shadow)] transition-all duration-200 hover:bg-bg-surface-hover hover:text-accent-hover hover:shadow-[var(--theme-toggle-shadow-hover)] active:scale-95 md:hidden"
+        >
+          <HamburgerIcon open={menuOpen} />
+        </button>
       </div>
 
       <ScrollProgress />
