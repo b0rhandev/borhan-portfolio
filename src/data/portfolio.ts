@@ -109,7 +109,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
       brand: "برهان",
       title: "برهان | برنامه‌نویس فول‌استک و سازنده اتوماسیون‌های هوشمند",
       description:
-        "پورتفولیوی شخصی برهان، توسعه‌دهنده فول‌استک با تمرکز بر Next.js، Node.js، معماری تمیز و پیاده‌سازی سیستم‌های اتوماسیون و ایجنت‌های هوشمند.",
+        "پورتفولیوی شخصی برهان، توسعه‌دهنده فول‌استک با تمرکز بر Next.js، معماری تمیز و پیاده‌سازی سیستم‌های اتوماسیون و ایجنت‌های هوشمند.",
     },
     ui: {
       skipLink: "رفتن به محتوای اصلی",
@@ -267,7 +267,6 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           { name: "React.js", note: "طراحی کامپوننت‌های مستقل و مدیریت وضعیت" },
           { name: "TypeScript", note: "تایپ‌بندی دقیق و کاهش خطاهای زمان اجرا" },
           { name: "Tailwind CSS", note: "سیستم استایل‌دهی منسجم و واکنش‌گرا" },
-          { name: "Node.js", note: "توسعه منطق سمت سرور و APIها" },
           { name: "Clean Code", note: "معماری ماژولار، خوانایی و جداسازی داده" },
         ],
       },
@@ -311,7 +310,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
       brand: "Borhan",
       title: "Borhan | Full-Stack Developer & AI Automation Builder",
       description:
-        "Personal portfolio of Borhan, a full-stack developer focused on Next.js, Node.js, clean architecture, and reliable AI automation workflows.",
+        "Personal portfolio of Borhan, a full-stack developer focused on Next.js, clean architecture, and reliable AI automation workflows.",
     },
     ui: {
       skipLink: "Skip to main content",
@@ -468,7 +467,6 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           { name: "React.js", note: "Modular components and state management" },
           { name: "TypeScript", note: "Strict typing for fewer runtime bugs" },
           { name: "Tailwind CSS", note: "Consistent, responsive styling systems" },
-          { name: "Node.js", note: "Server-side runtime and API development" },
           { name: "Clean Code", note: "Separation of data and readable modules" },
         ],
       },
@@ -486,7 +484,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     ],
     footerData: {
       heading: "Got a project in mind?",
-      body: "If you need a web app, a Node.js backend, or an automated workflow, send me a message on Telegram. My code is also on GitHub.",
+      body: "If you need a web app or an automated workflow, send me a message on Telegram. My code is also on GitHub.",
       copyright: "All rights reserved.",
       links: [
         {
