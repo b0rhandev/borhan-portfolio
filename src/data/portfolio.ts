@@ -227,11 +227,11 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
         subtitle: "Weather App",
         category: "frontend",
         description:
-          "اپلیکیشن تعاملی نمایش وضعیت آب‌وهوا با رابط خلوت، دسترسی سریع به اطلاعات و چیدمان واکنش‌گرا برای بررسی روزمره.",
+          "اپلیکیشن تعاملی نمایش وضعیت آب‌وهوا با شهرهای ذخیره‌شده، پیش‌بینی ۲۴ ساعته و ۷ روزه، شاخص‌های اصلی جوی و چیدمان واکنش‌گرا برای بررسی سریع روزمره.",
         tags: ["JavaScript", "Tailwind CSS"],
-        bannerImage: `${BASE_PATH}/images/projects/weather.png`,
+        bannerImage: `${BASE_PATH}/images/projects/weather-v2.png`,
         bannerAlt:
-          "اسکرین‌شات واقعی داشبورد هواشناسی برهان با نمایش دما، رطوبت و پیش‌بینی ۷ روز آینده",
+          "اسکرین‌شات واقعی داشبورد هواشناسی برهان با شهرهای ذخیره‌شده، وضعیت فعلی و پیش‌بینی ۲۴ ساعته",
         demoUrl: "https://b0rhandev.github.io/weather-app/",
         demoLabel: "مشاهده دمو",
         layout: "spread-right",
@@ -428,11 +428,11 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
         subtitle: "Forecast Web App",
         category: "frontend",
         description:
-          "An interactive weather dashboard focused on quick scanning, clean current metrics, and a responsive seven-day forecast view.",
+          "An interactive weather dashboard featuring saved cities, 24-hour and 7-day forecasts, key atmospheric metrics, and a responsive layout built for quick daily checks.",
         tags: ["JavaScript", "Tailwind CSS"],
-        bannerImage: `${BASE_PATH}/images/projects/weather.png`,
+        bannerImage: `${BASE_PATH}/images/projects/weather-v2.png`,
         bannerAlt:
-          "Live screenshot of Borhan Weather dashboard showing current conditions and a 7-day forecast",
+          "Live screenshot of the updated Borhan Weather dashboard showing saved cities, current conditions, and a 24-hour forecast",
         demoUrl: "https://b0rhandev.github.io/weather-app/",
         demoLabel: "Open live demo",
         layout: "spread-right",
