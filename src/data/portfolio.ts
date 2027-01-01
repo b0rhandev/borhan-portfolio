@@ -254,7 +254,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     skillsSection: {
       heading: "مهارت‌ها و ابزارها",
       intro:
-        "فناوری‌ها و اصول مهندسی که پایه اصلی کارهای من در توسعه فول‌استک و اتوماسیون هستند.",
+        "فناوری‌ها و اصول مهندسی که پایه اصلی کارهای من در توسعه وب و فول‌استک هستند.",
     },
     skillGroups: [
       {
@@ -268,17 +268,6 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           { name: "TypeScript", note: "تایپ‌بندی دقیق و کاهش خطاهای زمان اجرا" },
           { name: "Tailwind CSS", note: "سیستم استایل‌دهی منسجم و واکنش‌گرا" },
           { name: "Clean Code", note: "معماری ماژولار، خوانایی و جداسازی داده" },
-        ],
-      },
-      {
-        id: "automation",
-        title: "هوش مصنوعی و اتوماسیون",
-        summary:
-          "ساخت مسیرهای خودکار برای اتصال سرویس‌ها و اجرای وظایف تکراری.",
-        items: [
-          { name: "n8n", note: "طراحی و زمان‌بندی ورک‌فلوهای چندمرحله‌ای" },
-          { name: "LangChain", note: "اتصال مدل‌های زبانی به داده و ابزارها" },
-          { name: "AI Agents", note: "طراحی ایجنت‌های وظیفه‌محور و قابل کنترل" },
         ],
       },
     ],
@@ -454,7 +443,7 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
     skillsSection: {
       heading: "Skills and Tools",
       intro:
-        "Core technologies and engineering practices I rely on for full-stack development and automation.",
+        "Core technologies and engineering practices I rely on for web and full-stack development.",
     },
     skillGroups: [
       {
@@ -468,17 +457,6 @@ export const portfolioContent: Record<Lang, PortfolioContent> = {
           { name: "TypeScript", note: "Strict typing for fewer runtime bugs" },
           { name: "Tailwind CSS", note: "Consistent, responsive styling systems" },
           { name: "Clean Code", note: "Separation of data and readable modules" },
-        ],
-      },
-      {
-        id: "automation",
-        title: "AI and Automation",
-        summary:
-          "Designing automated pipelines to connect services and eliminate manual work.",
-        items: [
-          { name: "n8n", note: "Multi-step workflows and scheduled runs" },
-          { name: "LangChain", note: "Connecting language models to tools and data" },
-          { name: "AI Agents", note: "Scoped, controllable task-oriented agents" },
         ],
       },
     ],
