@@ -42,7 +42,7 @@ function GitHubIcon({ className }: { className?: string }) {
 
 function ContactIcon({ href }: { href: string }) {
   const baseClass =
-    "h-5 w-5 shrink-0 transition-transform duration-200 ease-out group-hover:scale-110";
+    "h-5 w-5 shrink-0 transition-transform duration-200 ease-out group-hover:scale-115 group-hover:-rotate-6";
 
   if (href.includes("t.me")) {
     return <TelegramIcon className={baseClass} />;
@@ -64,38 +64,49 @@ export function Footer() {
     >
       <div className="mx-auto max-w-[1320px] px-5 pt-20 pb-12 sm:px-8 sm:pt-28 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, ease: EASE_OUT }}
-            className="lg:col-span-7"
-          >
-            <h2 className="text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[1.08] tracking-tight text-text-primary">
-              {footerData.heading}
+          <div className="lg:col-span-7">
+            <h2 className="overflow-hidden text-[clamp(2.4rem,5.5vw,4.5rem)] font-extrabold leading-[1.12] tracking-tight text-text-primary">
+              <motion.span
+                initial={{ y: "100%", opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.6, ease: EASE_OUT }}
+                className="block"
+              >
+                {footerData.heading}
+              </motion.span>
             </h2>
-            <p className="mt-6 max-w-[46ch] text-base leading-[1.9] text-text-secondary sm:text-lg">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT }}
+              className="mt-6 max-w-[46ch] text-base leading-[1.9] text-text-secondary sm:text-lg"
+            >
               {footerData.body}
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
 
-          <motion.ul
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
-            className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle lg:col-span-5"
-          >
-            {footerData.links.map((link) => {
+          <ul className="flex flex-col divide-y divide-border-subtle border-y border-border-subtle lg:col-span-5">
+            {footerData.links.map((link, idx) => {
               const isExternal = link.href.startsWith("http");
 
               return (
-                <li key={link.href}>
-                  <a
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: isRtl ? -14 : 14 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: 0.1 + idx * 0.08, ease: EASE_OUT }}
+                >
+                  <motion.a
                     href={link.href}
                     {...(isExternal
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
+                    whileHover={{ x: isRtl ? -4 : 4 }}
+                    whileTap={{ scale: 0.985 }}
+                    transition={{ type: "spring", stiffness: 360, damping: 24 }}
                     className="group flex min-h-20 items-center justify-between gap-4 py-4 px-2 text-text-primary transition-colors duration-200 hover:bg-bg-surface hover:text-accent active:bg-bg-surface-hover"
                   >
                     <span className="text-2xl font-bold">{link.label}</span>
@@ -103,14 +114,23 @@ export function Footer() {
                       <span className="ltr-token">{link.handle}</span>
                       <ContactIcon href={link.href} />
                     </span>
-                  </a>
-                </li>
+                  </motion.a>
+                </motion.li>
               );
             })}
-          </motion.ul>
+          </ul>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-border-subtle pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative mt-16 flex flex-col gap-3 pt-6 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <motion.span
+            aria-hidden="true"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.72, ease: EASE_OUT }}
+            style={{ transformOrigin: isRtl ? "100% 50%" : "0% 50%" }}
+            className="absolute top-0 right-0 left-0 h-px bg-border-subtle"
+          />
           <p>{footerData.copyright}</p>
           <p
             className={`ltr-token font-medium ${

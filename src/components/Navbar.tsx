@@ -7,6 +7,8 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 function HamburgerIcon({ open }: { open: boolean }) {
   return (
     <svg
@@ -27,7 +29,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
         strokeLinecap="round"
         initial={false}
         animate={open ? { y: 3.5, rotate: 45 } : { y: 0, rotate: 0 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.24, ease: EASE_OUT }}
         style={{ transformOrigin: "12px 8.5px" }}
       />
       <motion.line
@@ -40,7 +42,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
         strokeLinecap="round"
         initial={false}
         animate={open ? { y: -3.5, rotate: -45 } : { y: 0, rotate: 0 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.24, ease: EASE_OUT }}
         style={{ transformOrigin: "12px 15.5px" }}
       />
     </svg>
@@ -110,7 +112,10 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <header
+    <motion.header
+      initial={{ y: -16, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: EASE_OUT }}
       style={
         scrolled
           ? {
@@ -129,10 +134,16 @@ export function Navbar() {
         <div className="flex items-center gap-3 sm:gap-5 md:gap-8">
           <nav aria-label={ui.navAriaLabel} className="hidden md:block">
             <ul className="flex items-center gap-8">
-              {navItems.map((item) => {
+              {navItems.map((item, idx) => {
                 const isActive = activeHref === item.href;
                 return (
-                  <li key={item.href} className="relative">
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: 0.08 + idx * 0.05, ease: EASE_OUT }}
+                    className="relative"
+                  >
                     <a
                       href={item.href}
                       aria-current={isActive ? "location" : undefined}
@@ -150,7 +161,7 @@ export function Navbar() {
                         aria-hidden="true"
                       />
                     )}
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>
@@ -160,17 +171,18 @@ export function Navbar() {
           <ThemeToggle />
         </div>
 
-        <button
+        <motion.button
           ref={triggerRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? ui.menuCloseLabel : ui.menuOpenLabel}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-bg-surface text-accent shadow-[var(--theme-toggle-shadow)] transition-all duration-200 hover:bg-bg-surface-hover hover:text-accent-hover hover:shadow-[var(--theme-toggle-shadow-hover)] active:scale-95 md:hidden"
+          whileTap={{ scale: 0.9 }}
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-bg-surface text-accent shadow-[var(--theme-toggle-shadow)] transition-all duration-200 hover:bg-bg-surface-hover hover:text-accent-hover hover:shadow-[var(--theme-toggle-shadow-hover)] md:hidden"
         >
           <HamburgerIcon open={menuOpen} />
-        </button>
+        </motion.button>
       </div>
 
       <ScrollProgress />
@@ -183,16 +195,16 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: EASE_OUT }}
             className="overflow-hidden border-t border-border-subtle bg-bg-surface md:hidden"
           >
             <ul className="mx-auto flex max-w-[1320px] flex-col px-5 py-4">
               {navItems.map((item, idx) => (
                 <motion.li
                   key={item.href}
-                  initial={{ opacity: 0, x: isRtl ? 12 : -12 }}
+                  initial={{ opacity: 0, x: isRtl ? 14 : -14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.22, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.24, delay: idx * 0.06, ease: EASE_OUT }}
                   className="border-b border-border-subtle last:border-b-0"
                 >
                   <a
@@ -208,6 +220,6 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
